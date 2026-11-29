@@ -77,6 +77,14 @@
     transform: translateY(-9px) scale(1.1);
   }
 }
+.err-in {
+  animation: fade-in 0.2s ease-out both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
 .hint-ring {
   animation: ring 1s ease-in-out infinite;
 }
@@ -147,6 +155,44 @@
 .tools {
   flex: none;
   gap: 22px;
+  align-items: center;
+}
+/* 切りかえ（ねむる / しるし）。親指で おしやすい 大きさ（高さ 52px・はば 96px 以上） */
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 96px;
+  height: 52px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-xs, 0 1px 4px rgb(90 70 40 / 0.18));
+  color: #6b55b8;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.mode-btn:active {
+  transform: scale(0.94);
+}
+.mode-btn .mode-ico {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.mode-btn .mode-ico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mode-btn.is-mark {
+  color: #23804f;
+  box-shadow: inset 0 0 0 2.5px #2f9e63, var(--shadow-xs, 0 1px 4px rgb(90 70 40 / 0.18));
 }
 .game-screen .tool {
   width: 52px;
@@ -178,10 +224,18 @@
     min-height: 44px;
   }
   .tools {
-    gap: 18px;
+    gap: 14px;
+  }
+  .mode-btn {
+    height: 46px;
+    min-width: 88px;
+    padding: 0 11px;
   }
 }
 @media (max-width: 340px) {
+  .tools {
+    gap: 14px;
+  }
   .game-screen {
     padding-left: calc(2px + env(safe-area-inset-left));
     padding-right: calc(2px + env(safe-area-inset-right));
@@ -227,6 +281,8 @@
   .message-stars,
   .cl-in,
   .hint-ring,
+  .err-in,
+  .mode-btn,
   .tool.need,
   .spark {
     animation: none !important;

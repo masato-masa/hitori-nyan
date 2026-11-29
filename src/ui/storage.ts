@@ -4,8 +4,8 @@ import { ALL_LEVELS } from '../levels.ts';
 // 他のゲームと被らない接頭辞（hitori:）。クリア・★は面の番号（1-1〜8-5）に付く。
 // 途中のようす（KEY_SAVE）は 盤の 状態（マスごとに 0/1/2 の 文字列）と 使ったヒントの数。面を作り直したら v を上げて捨てる。
 const KEY = 'hitori:v1';
-const KEY_SAVE = 'hitori:save:v1';
-const KEY_SAVE_OLD = 'hitori:save:v0';
+const KEY_SAVE = 'hitori:save:v2'; // v2: W6〜W8 の 面を 作り直した（2026-11-30）。クリア・★（KEY）は 面の 番号に 付くので そのまま 引き継ぐ
+const KEY_SAVE_OLD = ['hitori:save:v0', 'hitori:save:v1'];
 export const starsOf = (hints: number): 1 | 2 | 3 => (hints === 0 ? 3 : hints <= 2 ? 2 : 1);
 type Rec = { stars: 1 | 2 | 3 };
 /** 途中のようす。s = 盤の 状態（'0' '1' '2' の 並び）、h = ここまでに 見たヒントの数 */
@@ -52,7 +52,7 @@ const readObj = <T>(key: string): Record<string, T> => {
 
 export class Progress {
   private data: Record<string, Rec> = readObj<Rec>(KEY);
-  private saves: Record<string, Saved> = (kv.del(KEY_SAVE_OLD), readObj<Saved>(KEY_SAVE));
+  private saves: Record<string, Saved> = (KEY_SAVE_OLD.forEach((k) => kv.del(k)), readObj<Saved>(KEY_SAVE));
 
   private save(): void {
     kv.set(KEY, JSON.stringify(this.data));

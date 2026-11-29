@@ -140,6 +140,7 @@ ok(worlds.length === 8, `ワールド数 ${worlds.length}`);
 let total = 0;
 const tierCount: Record<number, number> = {};
 const worldOdds: number[][] = [];
+const worldTry: number[][] = []; // 段 6 の ワールドごとの 「ためして 分かった 結論の 数」（2〜5 面目）
 let hintMax = 0;
 let fallback = 0;
 let mistakeRuns = 0;
@@ -154,6 +155,7 @@ worlds.forEach((w, wi) => {
   let prevN = 0;
   let prevT = 0;
   const odds: number[] = [];
+  const tries: number[] = [];
   w.levels.forEach((l, li) => {
     total++;
     const id = `${wi + 1}-${li + 1}`;
@@ -173,6 +175,7 @@ worlds.forEach((w, wi) => {
     const ob = oddsB(l.n, rows, l.sol.length);
     ok(oa.c === ob.c && Math.abs(oa.log10 - ob.log10) < 1e-6, `${id} でたらめ成功率 A=${oa.log10} B=${ob.log10}`);
     if (li >= 1) odds.push(oa.log10);
+    if (li >= 1 && PLAN_TIER[wi] === 6) tries.push(humanSolve(p, 6).used[9] ?? 0);
     // 段
     const t = tierOf(p);
     ok(t === l.tier, `${id} 段 保存=${l.tier} 再計算=${t}`);
@@ -257,6 +260,7 @@ worlds.forEach((w, wi) => {
     }
   });
   worldOdds.push(odds);
+  if (tries.length) worldTry.push(tries);
   void wi;
   tbl.push([`W${wi + 1} ${WORLD_TEXT[wi]!.name}`, w.levels.map((l) => `${l.n}`).join(','), String(PLAN_TIER[wi]), w.levels.map((l) => l.sol.length).join(',')]);
 });
@@ -264,6 +268,10 @@ worlds.forEach((w, wi) => {
 // でたらめ成功率: ワールド順に 下がる（2〜5 面目の 幾何平均 = 常用対数の 平均 が 上がる）
 const meanLog = worldOdds.map((o) => o.reduce((x, y) => x + y, 0) / o.length);
 for (let i = 1; i < meanLog.length; i++) ok(meanLog[i]! > meanLog[i - 1]!, `でたらめ成功率が W${i} → W${i + 1} で 下がらない（${meanLog[i - 1]!.toFixed(2)} → ${meanLog[i]!.toFixed(2)}）`);
+// ためして 分かった 結論の 数（先読みの 深さ）: W6 → W7 → W8 で 上がる（平均）。W8 は W6 の 1.5 倍 以上
+const meanTry = worldTry.map((o) => o.reduce((x, y) => x + y, 0) / o.length);
+for (let i = 1; i < meanTry.length; i++) ok(meanTry[i]! > meanTry[i - 1]!, `ためす回数が W${i + 5} → W${i + 6} で 上がらない（${meanTry[i - 1]!.toFixed(1)} → ${meanTry[i]!.toFixed(1)}）`);
+ok(meanTry.length === 3 && meanTry[2]! >= meanTry[0]! * 1.5, `ためす回数の 伸びが 足りない（${meanTry.map((x) => x.toFixed(1)).join(' → ')}）`);
 ok(falseAlarm === 0, `正しい 途中の 状態で 赤が 出た ${falseAlarm} 回`);
 ok(detected === detectTrials, `隣りあう おやすみを 赤にできない ${detectTrials - detected}`);
 ok(fallback === 0, `手筋で 進めず 正解から 教えた ヒント ${fallback} 回`);
@@ -273,6 +281,7 @@ console.log('ワールド | 盤 | 段 | おやすみ数');
 for (const r of tbl) console.log(r.join(' | '));
 console.log('段別の 面数:', JSON.stringify(tierCount));
 console.log('でたらめ成功率（1 / 10^x, 2〜5 面目の 平均 x）:', meanLog.map((x) => x.toFixed(2)).join(' → '));
+console.log('ためして 分かった 結論の 数（W6 → W7 → W8, 2〜5 面目の 平均）:', meanTry.map((x) => x.toFixed(1)).join(' → '), '/ 各面:', worldTry.map((o) => o.join(',')).join(' | '));
 console.log(`ヒント完走 最大 ${hintMax} 回 / 途中 ${partialRuns} 回・まちがいの あと ${mistakeRuns} 回 / 手筋で 進めず ${fallback} / 偽の 赤 ${falseAlarm} / 隣りあう 検出 ${detected}/${detectTrials}`);
 if (fails.length) {
   console.log(`\n失敗 ${fails.length} 件`);

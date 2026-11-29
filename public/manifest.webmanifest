@@ -1,0 +1,40 @@
+{
+  "name": "ひとりにゃん",
+  "short_name": "ひとりにゃん",
+  "start_url": "/hitori-nyan/",
+  "scope": "/hitori-nyan/",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/hitori-nyan/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/hitori-nyan/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/hitori-nyan/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/hitori-nyan/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/hitori-nyan/",
+  "description": "同じどうぶつが 1 列に 1 匹だけになるよう、かぶった子をおやすみにするパズル。全 40 面。",
+  "lang": "ja",
+  "categories": [
+    "games",
+    "puzzle"
+  ]
+}

@@ -36,7 +36,7 @@ export function openHelpSheet(): void {
      ${demoRows()}
      <div class="lg-grid">
        ${cell(animalSvg(1, 'lg-svg'), 'ふつう', 'おきてる 子')}
-       ${cell(sleepSvg(1, false, 'lg-svg'), 'おやすみ', 'かぶりを へらす')}
+       ${cell(sleepSvg(1, false, 'lg-svg'), 'おやすみ', 'ねむってる')}
        ${cell(ring('#2f9e63'), 'しるし', 'おきてる')}
        ${cell(ring('#e5484d'), '赤', 'ルール違反')}
      </div>

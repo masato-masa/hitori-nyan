@@ -27,20 +27,8 @@ export function openHelpSheet(): void {
   const cell = (svg: string, name: string, how: string): string => `<div class="lg-cell"><span class="lg-pic">${svg}</span><span class="lg-name">${name}</span><span class="lg-how">${how}</span></div>`;
   const ring = (c: string, extra = ''): string => `<svg viewBox="0 0 100 100" class="lg-svg"><rect x="8" y="8" width="84" height="84" rx="14" fill="#f7f0de" />${animalSvg(1, '').replace('<svg ', '<svg x="14" y="14" width="72" height="72" ')}${extra}<rect x="8" y="8" width="84" height="84" rx="14" fill="${c === '#e5484d' ? '#e5484d' : 'none'}" fill-opacity=".2" stroke="${c}" stroke-width="7" /></svg>`;
   openSheet(
-    `<h2 class="sheet-title">遊びかた</h2>
-     <ul class="help-list">
-       <li>おなじ どうぶつが <b>同じ行・列に 2 匹</b> いてはいけない。かぶった子を <b>おやすみ</b> にして へらす。</li>
-       <li>おやすみは <b>隣りあえない</b>。おきてる 子は <b>ぜんぶ つながる</b> 1 つの島。</li>
-       <li>マスを <b>タップ</b>で おやすみ、もういちどで もとに。<b>なぞる</b>と まとめて ねむらせる（もどると 巻きもどる）。</li>
-       <li>左下の <b>ねむる / しるし</b> を おすと、「ここは おきてる」の <b>しるし</b> を つけられる（メモ。クリアには 関係ない）。</li>
-     </ul>
-     ${demoRows()}
-     <div class="lg-grid">
-       ${cell(animalSvg(1, 'lg-svg'), 'ふつう', 'おきてる 子')}
-       ${cell(sleepSvg(1, false, 'lg-svg'), 'おやすみ', 'ねむってる')}
-       ${cell(ring('#2f9e63'), 'しるし', 'おきてる')}
-       ${cell(ring('#e5484d'), '赤', 'ルール違反')}
-     </div>
+    `<h2 class="sheet-title">遊び方</h2>
+     <ul class="help-list" style="list-style:none;padding-left:0"><li>同じ行・列に同じ動物が重ならないよう、重なった子を眠らせます。眠る子は隣り合えず、起きている子は全部つながります。</li></ul>
      <button class="sheet-btn sheet-close" type="button">とじる</button>`,
   );
 }

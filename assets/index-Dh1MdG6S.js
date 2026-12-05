@@ -58,7 +58,6 @@
         <div class="home">
           <div class="home-hero">${bn()}</div>
           <h1 class="home-title">ひとりにゃん</h1>
-          <p class="home-sub">かぶった子をおやすみにして一人にしよう</p>
           <div class="home-buttons">
             <button class="home-btn primary resume-btn" type="button">${o>0?"続きから":"始める"}</button>
             <button class="home-btn select-btn" type="button">ステージを選ぶ</button>

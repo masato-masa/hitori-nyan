@@ -24,26 +24,26 @@ export type RuleId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 export const RULE_TIER: Record<RuleId, number> = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 2, 6: 3, 7: 4, 8: 5, 9: 6 };
 export const RULE_NAME: Record<RuleId, string> = {
   1: 'ひとりぼっち',
-  2: 'となりは おきてる',
-  3: 'おなじは ねむる',
-  4: 'ペアの よこ',
+  2: '隣は起きてる',
+  3: '同じは眠る',
+  4: 'ペアの横',
   5: '3 匹ならび',
   6: 'サンドイッチ',
   7: 'とじこめ',
-  8: '島が われる',
+  8: '島がわれる',
   9: 'ためしてみる',
 };
 export const MAX_TIER = 6;
 
 export const WORLD_TEXT: { name: string; teach: string }[] = [
-  { name: 'ペア', teach: 'おなじ子は 1 列に 1 匹だけ。ならんだ 2 匹は どちらかが ねむる' },
-  { name: '3 匹ならび', teach: '3 匹ならびは りょうはしが ねむり、まんなかが おきる' },
-  { name: 'サンドイッチ', teach: 'おなじ子に はさまれた まんなかは おきてる' },
-  { name: 'かどっこ', teach: 'おこすと まわりが ぜんぶ ねむって 島から はぐれる子は ねむる' },
-  { name: '島が われる', teach: 'ねむると 島が 2 つに われる マスは おきてる' },
-  { name: 'ためしてみよう', teach: '「もし ここが ねむったら」と ためして、つじつまが あわなければ はんたい' },
-  { name: 'ためして 2', teach: 'ためす ワザを つかって、すこし 大きい盤を とこう' },
-  { name: 'ぜんぶ つかおう', teach: 'ここまでの ワザを ぜんぶ つかって 大きい盤を とこう' },
+  { name: 'ペア', teach: '同じ子は 1 列に 1 匹だけ。並んだ 2 匹はどちらかが眠る' },
+  { name: '3 匹ならび', teach: '3 匹ならびは両端がねむり、真ん中が起きる' },
+  { name: 'サンドイッチ', teach: '同じ子にはさまれた真ん中は起きてる' },
+  { name: 'かどっこ', teach: 'おこすと周りが全部眠って島からはぐれる子は眠る' },
+  { name: '島がわれる', teach: '眠ると島が 2 つにわれるマスは起きてる' },
+  { name: 'ためしてみよう', teach: '「もしここがねむったら」と試して、辻褄があわなければ反対' },
+  { name: '試して 2', teach: '試すワザを使って、少し大きい盤をとこう' },
+  { name: '全部使おう', teach: 'ここまでのワザを全部使って大きい盤をとこう' },
 ];
 
 // ---- 盤の 下ごしらえ ----
@@ -422,23 +422,23 @@ const ARR = '→';
 export function ruleText(r: RuleId, to: 1 | 2): string {
   switch (r) {
     case 1:
-      return `たて・よこに 起きてる 仲間が いない ${ARR} おきてる`;
+      return `縦・横に起きてる仲間がいない ${ARR} 起きてる`;
     case 2:
-      return `おやすみの 隣は かならず おきてる`;
+      return `おやすみの隣は必ず起きてる`;
     case 3:
-      return `おきてる 子と おなじ子は 1 列に 1 匹だけ ${ARR} ねむる`;
+      return `起きてる子と同じ子は 1 列に 1 匹だけ ${ARR} 眠る`;
     case 4:
-      return `ならんだ 2 匹の どちらかが ねむる ${ARR} ほかの おなじ子は ねむる`;
+      return `並んだ 2 匹のどちらかが眠る ${ARR} 他の同じ子は眠る`;
     case 5:
-      return to === S ? `3 匹 ならびは りょうはしが ねむる` : `3 匹 ならびは まんなかが おきる`;
+      return to === S ? `3 匹並びは両端が眠る` : `3 匹並びは真ん中が起きる`;
     case 6:
-      return `まんなかが ねむると 両はしの おなじ子が 2 匹 おきて かぶる ${ARR} おきる`;
+      return `真ん中が眠ると両はしの同じ子が 2 匹起きてかぶる ${ARR} 起きる`;
     case 7:
-      return `ここを おこすと 隣が ぜんぶ ねむって 島から はぐれる ${ARR} ねむる`;
+      return `ここをおこすと隣が全部眠って島からはぐれる ${ARR} 眠る`;
     case 8:
-      return `ここが ねむると 起きてる 島が 2 つに われる ${ARR} おきる`;
+      return `ここが眠ると起きてる島が 2 つにわれる ${ARR} 起きる`;
     case 9:
-      return to === S ? `もし おきてると つじつまが あわない ${ARR} ねむる` : `もし ねむると つじつまが あわない ${ARR} おきる`;
+      return to === S ? `もし起きてると辻褄が合わない ${ARR} 眠る` : `もし眠ると辻褄が合わない ${ARR} 起きる`;
   }
 }
 
@@ -461,8 +461,8 @@ export function hintFor(p: Puz, st: ArrayLike<number>, sol: number[]): Hint {
     return {
       kind: 'mistake',
       cells: show,
-      name: 'まちがい',
-      text: wrongS.length ? '起きてる はずの マスが ねむってる。ここを もどそう' : 'ねむる はずの マスに「おきてる」の しるし。ここを もどそう',
+      name: '間違い',
+      text: wrongS.length ? '起きてるはずのマスが眠ってる。ここをもどそう' : '眠るはずのマスに「起きてる」の印。ここをもどそう',
     };
   }
   if (solvedBySet(p, st)) return { kind: 'done' };
@@ -489,5 +489,5 @@ export function hintFor(p: Puz, st: ArrayLike<number>, sol: number[]): Hint {
   // 手筋で 進めなかった とき（ありえない はず）: 正解から 教える
   const next = sol.find((c) => st[c] !== S);
   if (next === undefined) return { kind: 'done' };
-  return { kind: 'move', cell: next, to: S, rule: 0, name: 'ひらめき', text: 'ここは ねむる マス', why: [], autoA };
+  return { kind: 'move', cell: next, to: S, rule: 0, name: 'ひらめき', text: 'ここは眠るマス', why: [], autoA };
 }

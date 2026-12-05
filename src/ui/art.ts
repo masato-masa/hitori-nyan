@@ -7,7 +7,7 @@
 const INK = '#3b2a3c';
 const wrap = (body: string, cls = ''): string => `<svg viewBox="0 0 100 100" aria-hidden="true" class="${cls}">${body}</svg>`;
 
-export const ANIMAL_NAME = ['', 'ねこ', 'いぬ', 'うさぎ', 'くま', 'ぶた', 'ぱんだ', 'きつね', 'かえる', 'ひよこ'];
+export const ANIMAL_NAME = ['', '猫', 'いぬ', 'うさぎ', 'くま', 'ぶた', 'ぱんだ', 'きつね', 'かえる', 'ひよこ'];
 /** 数字モードの 地の色（どうぶつの 色と おなじ 並び） */
 export const ANIMAL_COLOR = ['', '#f2a65a', '#e8c48a', '#ffd9e2', '#b07a4a', '#ffb8c8', '#f4f4f4', '#ee7a2c', '#7cc46a', '#ffd84a'];
 
@@ -190,5 +190,5 @@ export function heroHtml(): string {
       } else pcs += `<g transform="${tr}">${animalBody(v)}</g>`;
     }),
   );
-  return `<div class="hero" role="img" aria-label="どうぶつが ならぶ 盤の絵"><svg class="hero-svg" viewBox="0 0 300 300">${bg}${pcs}</svg></div>`;
+  return `<div class="hero" role="img" aria-label="動物が並ぶ盤の絵"><svg class="hero-svg" viewBox="0 0 300 300">${bg}${pcs}</svg></div>`;
 }

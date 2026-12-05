@@ -29,7 +29,7 @@ export function openHelpSheet(): void {
   openSheet(
     `<h2 class="sheet-title">遊び方</h2>
      <ul class="help-list" style="list-style:none;padding-left:0"><li>同じ行・列に同じ動物が重ならないよう、重なった子を眠らせます。眠る子は隣り合えず、起きている子は全部つながります。</li></ul>
-     <button class="sheet-btn sheet-close" type="button">とじる</button>`,
+     <button class="sheet-btn sheet-close" type="button">閉じる</button>`,
   );
 }
 
@@ -41,10 +41,10 @@ export function openSettingsSheet(): void {
        <button class="switch mute-toggle" type="button" role="switch" aria-checked="${isOn()}" aria-label="効果音の入切"></button>
      </div>
      <div class="sheet-row static">
-       <span>数字で 表示（つぎの 面から）</span>
-       <button class="switch num-toggle" type="button" role="switch" aria-checked="${settings.num()}" aria-label="どうぶつを 数字で 表示"></button>
+       <span>数字で表示（次の面から）</span>
+       <button class="switch num-toggle" type="button" role="switch" aria-checked="${settings.num()}" aria-label="動物を数字で表示"></button>
      </div>
-     <button class="sheet-btn sheet-close" type="button">とじる</button>`,
+     <button class="sheet-btn sheet-close" type="button">閉じる</button>`,
     (root) => {
       const nt = root.querySelector<HTMLButtonElement>('.num-toggle')!;
       nt.addEventListener('click', () => {
@@ -67,9 +67,9 @@ export function openDevSheet(store: Progress, refresh: () => void): void {
     `<h2 class="sheet-title">テストツール</h2>
      <p class="dev-note">本番では使わない、動作確認用のボタンです。</p>
      <button class="sheet-row unlock-all" type="button">全ステージ開放</button>
-     <button class="sheet-row danger clear-all" type="button">きろくを ぜんぶ けす</button>
+     <button class="sheet-row danger clear-all" type="button">記録を全部消す</button>
      <p class="dev-status"></p>
-     <button class="sheet-link sheet-close" type="button">とじる</button>`,
+     <button class="sheet-link sheet-close" type="button">閉じる</button>`,
     (root) => {
       const status = root.querySelector<HTMLElement>('.dev-status')!;
       root.querySelector('.unlock-all')!.addEventListener('click', () => {
@@ -78,9 +78,9 @@ export function openDevSheet(store: Progress, refresh: () => void): void {
         refresh();
       });
       root.querySelector('.clear-all')!.addEventListener('click', () => {
-        if (!window.confirm('きろくを ぜんぶ けしますか？')) return;
+        if (!window.confirm('記録を全部消しますか？')) return;
         store.clear();
-        status.textContent = 'きろくを消しました。';
+        status.textContent = '記録を消しました。';
         refresh();
       });
     },

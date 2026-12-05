@@ -64,7 +64,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     <div class="app game-screen">
       <header class="header">
         <div class="header-row">
-          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="もどる">${iconBack()}</button></div>
+          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="戻る">${iconBack()}</button></div>
           <h1 class="title">ステージ ${level.id}</h1>
           <div class="header-actions">
             <button class="icon-btn help-btn" type="button" aria-label="遊びかた">${iconHelp()}</button>
@@ -75,23 +75,23 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
           <span class="stat"><span class="stat-label">おやすみ</span><span class="stat-num sleep-n">0</span><span class="stat-label">/ ${level.sol.length}</span></span>
         </div>
       </header>
-      <div class="board-wrap"><div class="stage"><svg class="board" xmlns="${SVGNS}" role="img" aria-label="盤。マスを タップで おやすみ、もういちどで もとに もどる。下の ボタンで しるし に きりかえ"></svg></div></div>
+      <div class="board-wrap"><div class="stage"><svg class="board" xmlns="${SVGNS}" role="img" aria-label="盤。マスをタップでおやすみ、もう一度でもとに戻る。下のボタンで印に切り替え"></svg></div></div>
       <p class="msg" aria-live="polite"></p>
       <p class="sr-only" aria-live="polite"></p>
       <footer class="footer tools">
-        <button class="mode-btn" type="button" aria-pressed="false" aria-label="タップで ねむらせる（おす と しるし に きりかえ）"><span class="mode-ico"></span><span class="mode-txt">ねむる</span></button>
-        <button class="tool undo-btn" type="button" aria-label="ひとつもどす" disabled>${iconUndo()}</button>
-        <button class="tool retry-btn" type="button" aria-label="やりなおし">${iconReset()}</button>
+        <button class="mode-btn" type="button" aria-pressed="false" aria-label="タップで眠らせる（押すと印に切り替え）"><span class="mode-ico"></span><span class="mode-txt">眠る</span></button>
+        <button class="tool undo-btn" type="button" aria-label="一つ戻す" disabled>${iconUndo()}</button>
+        <button class="tool retry-btn" type="button" aria-label="やり直し">${iconReset()}</button>
         <button class="tool hint-btn" type="button" aria-label="ヒント">${iconHint()}</button>
       </footer>
       <div class="overlay game-message" hidden>
         <div class="sheet message-card">
-          <p class="message-title">ぜんぶ ひとりに なった！</p>
+          <p class="message-title">全部一人になった！</p>
           <p class="message-stars"></p>
           <p class="message-sub"></p>
           <div class="message-buttons">
-            <button class="sheet-btn next-btn" type="button">つぎへ</button>
-            <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
+            <button class="sheet-btn next-btn" type="button">次へ</button>
+            <button class="sheet-btn quiet again-btn" type="button">もう一度</button>
             <button class="sheet-btn quiet select-btn" type="button">ステージへ</button>
           </div>
         </div>
@@ -236,7 +236,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
 
   // ---- 表示 ----
   // 各ワールドの 1 面目だけ 手筋を 書く。ほかの 面は 空（盤を 見て もらう。ルールは ? に ある）。1-2 だけ 基本ルールを もう 1 度
-  const baseMsg = (): string => (level.id.endsWith('-1') ? WORLD_TEXT[wi]!.teach : level.id === '1-2' ? 'おなじ子が 1 列に 1 匹だけに なるよう ねむらせよう' : '');
+  const baseMsg = (): string => (level.id.endsWith('-1') ? WORLD_TEXT[wi]!.teach : level.id === '1-2' ? '同じ子が 1 列に 1 匹だけになるようねむらせよう' : '');
   const setMsg = (text: string, note = false, ms = 0): void => {
     window.clearTimeout(noteTimer);
     msgEl.textContent = text;
@@ -246,12 +246,12 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const errMsg = (): string => {
     for (const i of errs) {
       if (st[i] === S) {
-        if (p.nbr[i]!.some((m) => st[m] === S)) return 'おやすみが 隣りあってるよ（赤い マス）';
-        return 'この子は ねむる わけが ないよ（おなじ子が おきて いない）';
+        if (p.nbr[i]!.some((m) => st[m] === S)) return 'おやすみが隣りあってるよ（赤いマス）';
+        return 'この子は眠るわけがないよ（同じ子が起きていない）';
       }
     }
-    for (const i of errs) if (st[i] === A) return 'しるしを つけた 子が かぶってるよ（赤い マス）';
-    return 'おきてる 子の 島が わかれてるよ（赤い マス）';
+    for (const i of errs) if (st[i] === A) return '印をつけた子がかぶってるよ（赤いマス）';
+    return '起きてる子の島がわかれてるよ（赤いマス）';
   };
   /** quiet: なぞっている 最中は 赤を 出さない（指を はなしたら まとめて 出す） */
   const refresh = (quiet = false): void => {
@@ -303,7 +303,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         stage.appendChild(sp);
       }
     }
-    srEl.textContent = 'ぜんぶ ひとりに なったよ';
+    srEl.textContent = '全部一人になったよ';
     overlayTimer = window.setTimeout(() => {
       if (disposed) return;
       q('.message-stars').innerHTML = stars(stn);
@@ -586,8 +586,8 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     modeBtn.classList.toggle('is-mark', m === 'mark');
     modeBtn.setAttribute('aria-pressed', String(m === 'mark'));
     modeBtn.querySelector('.mode-ico')!.innerHTML = MODE_ICO[m];
-    modeBtn.querySelector('.mode-txt')!.textContent = m === 'mark' ? 'しるし' : 'ねむる';
-    modeBtn.setAttribute('aria-label', m === 'mark' ? 'タップで しるしを つける（おすと ねむるに きりかえ）' : 'タップで ねむらせる（おすと しるしに きりかえ）');
+    modeBtn.querySelector('.mode-txt')!.textContent = m === 'mark' ? '印' : '眠る';
+    modeBtn.setAttribute('aria-label', m === 'mark' ? 'タップで印をつける（押すと眠るに切り替え）' : 'タップで眠らせる（押すと印に切り替え）');
   };
   setMode('sleep');
 
